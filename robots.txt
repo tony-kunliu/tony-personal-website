@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tony-kunliu.github.io/tony-personal-website/sitemap.xml
+Sitemap: https://kunliu.com.au/sitemap.xml
+
+
