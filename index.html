@@ -14,8 +14,8 @@
 <meta name="geo.region" content="AU-ACT" />
 <meta name="geo.placename" content="Canberra" />
 <link rel="canonical" href="https://kunliu.com.au/" />
-<link rel="alternate" hreflang="en" href="https://kunliu.com.au/" />
-<link rel="alternate" hreflang="zh-CN" href="https://kunliu.com.au/" />
+<link rel="alternate" hreflang="en" href="https://kunliu.com.au/?lang=en" />
+<link rel="alternate" hreflang="zh-CN" href="https://kunliu.com.au/?lang=zh" />
 <link rel="alternate" hreflang="x-default" href="https://kunliu.com.au/" />
 <!-- Open Graph -->
 <meta property="og:type" content="profile" />
@@ -55,6 +55,7 @@
       "jobTitle": "ACT Accredited Driving Instructor",
       "email": "mailto:kunliu.work@gmail.com",
       "telephone": "+61-416-575-688",
+      "areaServed": { "@type": "City", "name": "Canberra" },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Canberra",
@@ -273,7 +274,7 @@ h1 .gold{background:linear-gradient(100deg,var(--gold2),var(--gold) 45%,#f0dca6 
 /* SECTIONS */
 .section{max-width:1180px;margin:0 auto;padding:72px 20px 8px}
 .kicker{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep);font-weight:800;display:flex;align-items:center;gap:12px}
-.kicker::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,var(--gold),transparent)}
+.kicker::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,var(--gold-deep),transparent)}
 h2{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);line-height:1.3;margin:14px 0 12px;font-weight:500}
 .lede{color:var(--muted);font-size:16px;max-width:68ch}
 .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;margin-top:28px}
@@ -299,13 +300,13 @@ h2{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);line-height:1.
 .pillar p{color:var(--muted);font-size:15px;margin:0 0 14px}
 .pillar ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px;font-weight:600}
 .pillar li{padding-left:22px;position:relative}
-.pillar li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:10px;top:5px}
+.pillar li::before{content:"◆";position:absolute;left:0;color:var(--gold-deep);font-size:10px;top:5px}
 /* TIMELINE */
 .timeline{margin-top:36px;position:relative;padding-left:28px}
-.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),rgba(216,174,85,.15))}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold-deep),rgba(112,82,28,.18))}
 .t-item{position:relative;padding:0 0 30px 18px}
-.t-item::before{content:"";position:absolute;left:-27px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3.5px solid var(--gold)}
-.t-item .yr{font-family:var(--font-display);font-weight:800;color:var(--gold-deep);font-size:15px;letter-spacing:.14em}
+.t-item::before{content:"";position:absolute;left:-27px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3.5px solid var(--gold-deep)}
+.t-item .yr{font-family:var(--font-display);font-weight:800;color:var(--gold-deep);font-size:15px;letter-spacing:.14em;white-space:nowrap}
 .t-item h3{margin:4px 0 6px;font-size:19px}
 .t-item p{margin:0;color:var(--muted);max-width:72ch;font-size:15.5px}
 /* WORKS */
@@ -323,11 +324,11 @@ h2{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);line-height:1.
 .work-body a{display:inline-flex;margin-top:14px;font-weight:800;color:var(--gold-deep);text-decoration:none;gap:7px;align-items:center;min-height:36px}
 .work-body a:hover{text-decoration:underline}
 /* VIDEOS */
-.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:34px}
+.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
 @media(max-width:820px){.videos{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}}
 .video-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);transition:border-color .18s,box-shadow .18s}
 .video-card:hover{border-color:rgba(216,174,85,.55);box-shadow:var(--lift-2)}
-.video-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#06121f}
+.video-card video{display:block;width:100%;aspect-ratio:9/16;max-height:540px;object-fit:cover;background:#06121f}
 .video-card figcaption{padding:20px 22px 24px}
 .video-card h3{margin:0 0 6px;font-size:20px;line-height:1.4;font-family:var(--font-display)}
 .video-card p{margin:0;color:var(--muted);font-size:14.5px}
@@ -350,7 +351,7 @@ h2{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);line-height:1.
 .embassy-body p{color:var(--muted);font-size:15.5px;margin:0 0 14px}
 .embassy-body ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px;font-weight:600}
 .embassy-body li{padding-left:22px;position:relative}
-.embassy-body li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:10px;top:5px}
+.embassy-body li::before{content:"◆";position:absolute;left:0;color:var(--gold-deep);font-size:10px;top:5px}
 @media(max-width:860px){.embassy-card{grid-template-columns:1fr}.embassy-card img.main{min-height:0;aspect-ratio:4/3}}
 /* RESUME */
 .resume-card{margin-top:34px;background:linear-gradient(150deg,var(--navy),var(--navy3));color:#fff;border-radius:var(--radius);padding:clamp(30px,4.5vw,48px);display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
@@ -365,8 +366,8 @@ h2{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);line-height:1.
 .resume-btn:hover{background:var(--gold2)}
 @media(max-width:860px){.resume-card{grid-template-columns:1fr}.resume-action{text-align:left}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.chips span{border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700}
-.chips span i{font-style:normal;color:var(--gold-deep);margin-right:7px}
+.chips>span{border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700}
+.chips>span i{font-style:normal;color:var(--gold-deep);margin-right:7px}
 /* CTA / FOOTER */
 section[id],.cta[id]{scroll-margin-top:84px}
 .cta{margin:72px auto 0;max-width:1180px;padding:0 20px 70px}
@@ -385,12 +386,19 @@ section[id],.cta[id]{scroll-margin-top:84px}
 .contact-card-xhs:hover{border-color:#ff8a97;background:rgba(255,36,66,.09)}
 .contact-card-xhs .cc-label{color:#ff9aa3}
 .cta-in .lesson-rates{margin:20px auto 0;padding:14px 16px;border:1px solid rgba(216,174,85,.45);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font-size:15px;line-height:1.6}
-.qr-card{max-width:400px;margin:26px auto 0;text-align:center}
+.qr-card{max-width:260px;margin:26px auto 0;text-align:center}
 .qr-card img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid rgba(216,174,85,.45)}
 .qr-card figcaption{margin-top:12px;font-size:.92rem;color:rgba(255,255,255,.78);line-height:1.55}
 .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 footer{border-top:1px solid var(--line);padding:26px 20px 40px;text-align:center;color:var(--muted);font-size:13.5px}
 footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+.nowrap{white-space:nowrap}
+html[lang="en"] .nav-links a{letter-spacing:.02em}
+html[lang="zh-CN"] .nav-links a{letter-spacing:0}
+html[lang="zh-CN"] .brand span{letter-spacing:.14em}
+.copy-btn{margin-top:12px;border:1px solid rgba(216,174,85,.65);background:rgba(216,174,85,.12);color:var(--gold2);border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;font-size:14px;min-height:48px}
+.copy-btn:hover{background:var(--gold);color:#06121f}
+.vcf-row{margin-top:14px;text-align:center}
 /* REVEAL */
 .reveal{opacity:1;transform:translateY(18px);transition:transform .8s ease}
 .reveal.in{transform:none}
@@ -462,7 +470,7 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
   <h2 data-en="Introduction" data-zh="个人简介">Introduction</h2>
   <div class="about-grid">
     <div class="about-copy">
-      <p data-en="I'm Tony Liu — Liu Kun (刘坤), founder and instructor of ACT Golden Driving School (堪培拉金牌驾校) in Canberra. I hold a Master of Computing from the Australian National University (2013–2015) and a double bachelor's in Management Information Systems and Finance from Iowa State University (2009–2013). That training shapes my teaching: break complex skills into clear steps, diagnose each learner's gaps, and adjust the method accordingly." data-zh="我是刘坤（Tony Liu），现居堪培拉，堪培拉金牌驾校创办人兼教练。澳洲国立大学计算机硕士（2013–2015），美国爱荷华州立大学管理信息系统与金融双学士（2009–2013）。这套学术训练塑造了我的教学方法：将复杂技能拆解为清晰步骤，诊断学员的薄弱环节，因材施教。">I'm Tony Liu — Liu Kun (刘坤), founder and instructor of ACT Golden Driving School (堪培拉金牌驾校) in Canberra. I hold a Master of Computing from the Australian National University (2013–2015) and a double bachelor's in Management Information Systems and Finance from Iowa State University (2009–2013). That training shapes my teaching: break complex skills into clear steps, diagnose each learner's gaps, and adjust the method accordingly.</p>
+      <p data-en="I'm Tony Liu — Liu Kun (刘坤), founder and instructor of ACT Golden Driving School (堪培拉金牌驾校) in Canberra. I hold a Master of Computing from the Australian National University (<span class='nowrap'>2013–2015</span>) and a double bachelor's in Management Information Systems and Finance from Iowa State University (<span class='nowrap'>2009–2013</span>). That training shapes my teaching: break complex skills into clear steps, diagnose each learner's gaps, and adjust the method accordingly." data-zh="我是刘坤（Tony Liu），现居堪培拉，堪培拉金牌驾校创办人兼教练。澳洲国立大学计算机硕士（<span class='nowrap'>2013–2015</span>），美国爱荷华州立大学管理信息系统与金融双学士（<span class='nowrap'>2009–2013</span>）。这套学术训练塑造了我的教学方法：将复杂技能拆解为清晰步骤，诊断学员的薄弱环节，因材施教。">I'm Tony Liu — Liu Kun (刘坤), founder and instructor of ACT Golden Driving School (堪培拉金牌驾校) in Canberra. I hold a Master of Computing from the Australian National University (<span class='nowrap'>2013–2015</span>) and a double bachelor's in Management Information Systems and Finance from Iowa State University (<span class='nowrap'>2009–2013</span>). That training shapes my teaching: break complex skills into clear steps, diagnose each learner's gaps, and adjust the method accordingly.</p>
       <p data-en="Since 2017 I have taught learners of every profile in Canberra — complete beginners, nervous drivers, overseas licence conversions and busy professionals — in both English and Mandarin. I am known for patience, composure and precision: no raised voices, no rushed lessons, no skipped steps. Safe driving is built methodically." data-zh="自 2017 年起，我在堪培拉教授各类学员——零基础新手、易紧张者、海外驾照换证者与在职人士，中英双语授课。学员评价我耐心、沉稳、严谨：不疾言厉色，不赶进度，不跳步骤。安全驾驶，源于扎实的积累。">Since 2017 I have taught learners of every profile in Canberra — complete beginners, nervous drivers, overseas licence conversions and busy professionals — in both English and Mandarin. I am known for patience, composure and precision: no raised voices, no rushed lessons, no skipped steps. Safe driving is built methodically.</p>
       <p data-en="Beyond the car, I develop the school's learning resources myself: our instructor management system, a 377-question bilingual theory bank, an HPT guide, and ACT and NSW test guides including a glossary of examiner phrases — my computing background applied directly to teaching." data-zh="教学之外，我亲自开发驾校的学习资源：教练管理系统、377 题中英双语理论题库、HPT 指南，以及附考官常用语的 ACT 与 NSW 路考指南——将计算机专业背景直接用于教学。">Beyond the car, I develop the school's learning resources myself: our instructor management system, a 377-question bilingual theory bank, an HPT guide, and ACT and NSW test guides including a glossary of examiner phrases — my computing background applied directly to teaching.</p>
       <p data-en="Outside work, I run. A Sydney Marathon finisher, I run 5 km regularly around Yerrabi Pond in Gungahlin, Lake Ginninderra and Lake Burley Griffin." data-zh="工作之余，我坚持跑步：悉尼马拉松完赛，日常 5 公里，常跑 Gungahlin 的 Yerrabi Pond、Lake Ginninderra 与 Lake Burley Griffin。">Outside work, I run. A Sydney Marathon finisher, I run 5 km regularly around Yerrabi Pond in Gungahlin, Lake Ginninderra and Lake Burley Griffin.</p>
@@ -474,6 +482,7 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
       <div class="sig">
         <div><span data-en="Name" data-zh="姓名">Name</span><b data-en="Tony Liu · Liu Kun 刘坤" data-zh="刘坤 · Tony Liu">Tony Liu · Liu Kun 刘坤</b></div>
         <div><span data-en="Based in" data-zh="现居">Based in</span><b>Canberra, ACT</b></div>
+        <div><span data-en="Service area" data-zh="覆盖区域">Service area</span><b data-en="Canberra, ACT" data-zh="堪培拉 Canberra, ACT">Canberra, ACT</b></div>
         <div><span data-en="Education" data-zh="学历">Education</span><b data-en="Master of Computing · ANU" data-zh="计算机硕士 · 澳洲国立大学">Master of Computing · ANU</b></div>
         <div><span data-en="Profession" data-zh="职业">Profession</span><b data-en="Instructor & Founder" data-zh="教练 · 驾校创办人">Instructor &amp; Founder</b></div>
         <div><span data-en="Languages" data-zh="语言">Languages</span><b>English · 中文</b></div>
@@ -495,8 +504,8 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
       <h3 data-en="Master of Computing, ANU" data-zh="澳洲国立大学计算机硕士">Master of Computing, ANU</h3>
       <p data-en="Computing, information systems and finance — a training in structured thinking and clear communication in two languages. I continue to study teaching method, product design and software development." data-zh="专业涵盖计算机、信息系统与金融，形成了结构化思维与中英双语表达能力。至今持续进修教学方法、产品设计与软件开发。">Computing, information systems and finance — a training in structured thinking and clear communication in two languages. I continue to study teaching method, product design and software development.</p>
       <ul>
-        <li data-en="Master of Computing — Australian National University, 2013–2015" data-zh="计算机硕士 — 澳洲国立大学，2013–2015 年">Master of Computing — Australian National University, 2013–2015</li>
-        <li data-en="Double degree: Management Information Systems & Finance — Iowa State University, 2009–2013" data-zh="双学士：管理信息系统与金融 — 爱荷华州立大学，2009–2013 年">Double degree: Management Information Systems &amp; Finance — Iowa State University, 2009–2013</li>
+        <li data-en="Master of Computing — Australian National University, <span class='nowrap'>2013–2015</span>" data-zh="计算机硕士 — 澳洲国立大学，<span class='nowrap'>2013–2015</span> 年">Master of Computing — Australian National University, <span class='nowrap'>2013–2015</span></li>
+        <li data-en="Double degree: Management Information Systems & Finance — Iowa State University, <span class='nowrap'>2009–2013</span>" data-zh="双学士：管理信息系统与金融 — 爱荷华州立大学，<span class='nowrap'>2009–2013</span> 年">Double degree: Management Information Systems &amp; Finance — Iowa State University, <span class='nowrap'>2009–2013</span></li>
         <li data-en="Associate Member, Australian Computer Society — since Aug 2013" data-zh="澳洲计算机协会副会员 — 2013 年 8 月至今">Associate Member, Australian Computer Society — since Aug 2013</li>
       </ul>
     </article>
@@ -608,7 +617,7 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
     </article>
     <article class="work">
       <div class="work-img"><img src="assets/posters/intersection-five-steps.jpg" alt="Video cover: approaching an intersection — brake first, or look first?" /><span class="tag" data-en="Video" data-zh="视频">Video</span></div>
-      <div class="work-body"><h3 data-en="Videos — driving and life" data-zh="视频——开车和生活两类">Videos — driving and life</h3><p data-en="Four short videos from my Xiaohongshu series, in Chinese: the three-second following-distance rule, the five-step method for approaching intersections, blind-spot checks, and long-term investing." data-zh="小红书系列的四条视频，全中文：三秒跟车距离、进路口五步法、盲区回头看，以及长期主义投资。">Four short videos from my Xiaohongshu series, in Chinese: the three-second following-distance rule, the five-step method for approaching intersections, blind-spot checks, and long-term investing.</p><a href="#videos" data-en="Watch the videos ↓" data-zh="看视频 ↓">Watch the videos ↓</a></div>
+      <div class="work-body"><h3 data-en="Explainer shorts &amp; everyday moments" data-zh="科普短视频与日常分享">Explainer shorts &amp; everyday moments</h3><p data-en="Four short videos from my Xiaohongshu series, in Chinese: the three-second following-distance rule, the five-step method for approaching intersections, blind-spot checks, and long-term investing." data-zh="小红书系列的四条视频，全中文：三秒跟车距离、进路口五步法、盲区回头看，以及长期主义投资。">Four short videos from my Xiaohongshu series, in Chinese: the three-second following-distance rule, the five-step method for approaching intersections, blind-spot checks, and long-term investing.</p><a href="#videos" data-en="Watch the videos ↓" data-zh="看视频 ↓">Watch the videos ↓</a></div>
     </article>
   </div>
 </section>
@@ -661,8 +670,7 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
     <figure class="g-item" style="margin:0"><img src="assets/gallery-03.jpg" alt="Close view of Tony speaking at the embassy briefing, Anna beside him, flags in the background" style="object-position:center 20%" /><figcaption><span data-en="Australia vs China, on the road" data-zh="中澳驾驶差异讲解">Australia vs China, on the road</span><span data-en="Rules, habits and right-of-way" data-zh="规则、习惯与路权">Rules, habits and right-of-way</span></figcaption></figure>
     <figure class="g-item" style="margin:0"><img src="assets/gallery-04.jpg" alt="Tony and Anna in wedding attire, laughing together on rocks by the sea" style="object-position:center 28%" /><figcaption><span data-en="Our wedding day" data-zh="我们的婚礼">Our wedding day</span><span data-en="By the sea, where it all began" data-zh="海边 · 一切开始的地方">By the sea, where it all began</span></figcaption></figure>
     <figure class="g-item" style="margin:0"><img src="assets/gallery-05.jpg" alt="Anna in a wedding dress and veil, holding a bouquet with Sydney Harbour behind her" style="object-position:center 20%" /><figcaption><span data-en="Anna, the bride" data-zh="新娘 Anna">Anna, the bride</span><span data-en="Taken by Sydney Harbour" data-zh="摄于悉尼港">Taken by Sydney Harbour</span></figcaption></figure>
-    <figure class="g-item" style="margin:0"><img src="assets/gallery-06.jpg" alt="Professional portrait of Anna in her navy instructor uniform, smiling" style="object-position:center 22%" /><figcaption><span data-en="Anna · Instructor portrait" data-zh="Anna · 教练形象照">Anna · Instructor portrait</span><span data-en="Anna at work" data-zh="Anna的教练照">Anna at work</span></figcaption></figure>
-    <figure class="g-item" style="margin:0"><img src="assets/gallery-07.jpg" alt="Formal ID-style portrait of Anna in a black suit and white shirt" style="object-position:center 18%" /><figcaption><span data-en="Anna · Formal portrait" data-zh="Anna · 证件照">Anna · Formal portrait</span><span data-en="Qu Yaping (曲亚平)" data-zh="曲亚平">Qu Yaping (曲亚平)</span></figcaption></figure>
+    <figure class="g-item" style="margin:0"><img src="assets/gallery-06.jpg" alt="Professional portrait of Anna in her navy instructor uniform, smiling" style="object-position:center 22%" /><figcaption><span data-en="Anna · Instructor portrait" data-zh="Anna · 教练照">Anna · Instructor portrait</span><span data-en="Anna in her instructor uniform" data-zh="Anna 的教练形象照">Anna in her instructor uniform</span></figcaption></figure>
   </div>
   <div class="chips">
     <span><i>◆</i><span data-en="Reading & lifelong learning" data-zh="阅读与终身学习">Reading &amp; lifelong learning</span></span>
@@ -687,8 +695,8 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
       <h3 data-en="Tony Liu · Liu Kun 刘坤" data-zh="刘坤 · Tony Liu">Tony Liu · Liu Kun 刘坤</h3>
       <p data-en="ACT accredited driving instructor and founder of ACT Golden Driving School (堪培拉金牌驾校), Canberra. Master of Computing, ANU; background in computing, information systems and finance. Nine years of teaching, built on clear structure and purpose-built digital learning tools." data-zh="ACT 认证驾驶教练，堪培拉金牌驾校创办人。澳洲国立大学计算机硕士，专业背景涵盖计算机、信息系统与金融。执教九年，以结构化教学与自主开发的数字化学习工具见长。">ACT accredited driving instructor and founder of ACT Golden Driving School (堪培拉金牌驾校), Canberra. Master of Computing, ANU; background in computing, information systems and finance. Nine years of teaching, built on clear structure and purpose-built digital learning tools.</p>
       <ul class="resume-points">
-        <li data-en="Master of Computing — Australian National University, 2013–2015" data-zh="计算机硕士 — 澳洲国立大学，2013–2015 年">Master of Computing — Australian National University, 2013–2015</li>
-        <li data-en="Double bachelor's: Management Information Systems & Finance — Iowa State University, 2009–2013" data-zh="双学士：管理信息系统与金融 — 爱荷华州立大学，2009–2013 年">Double bachelor's: Management Information Systems &amp; Finance — Iowa State University, 2009–2013</li>
+        <li data-en="Master of Computing — Australian National University, <span class='nowrap'>2013–2015</span>" data-zh="计算机硕士 — 澳洲国立大学，<span class='nowrap'>2013–2015</span> 年">Master of Computing — Australian National University, <span class='nowrap'>2013–2015</span></li>
+        <li data-en="Double bachelor's: Management Information Systems & Finance — Iowa State University, <span class='nowrap'>2009–2013</span>" data-zh="双学士：管理信息系统与金融 — 爱荷华州立大学，<span class='nowrap'>2009–2013</span> 年">Double bachelor's: Management Information Systems &amp; Finance — Iowa State University, <span class='nowrap'>2009–2013</span></li>
         <li data-en="ACT accredited instructor since 2017 · Bilingual teaching in English and Mandarin" data-zh="2017 年起任 ACT 认证教练 · 中英双语教学">ACT accredited instructor since 2017 · Bilingual teaching in English and Mandarin</li>
         <li data-en="Invited speaker, Embassy of China in Australia — two consecutive years" data-zh="中国驻澳大利亚大使馆受邀主讲 — 连续两年">Invited speaker, Embassy of China in Australia — two consecutive years</li>
       </ul>
@@ -709,12 +717,14 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
       <a class="contact-card" href="tel:+61416575688"><span class="cc-label" data-en="Phone · Tap to call" data-zh="电话 · 点击拨打">Phone · Tap to call</span><span class="cc-value">0416 575 688</span></a>
       <a class="contact-card" href="mailto:kunliu.work@gmail.com"><span class="cc-label" data-en="Email · Tap to write" data-zh="邮箱 · 点击发邮件">Email · Tap to write</span><span class="cc-value">kunliu.work@gmail.com</span></a>
       <div class="contact-card contact-card-wide contact-card-xhs"><span class="cc-label" data-en="Xiaohongshu · RED — Search by ID in the app" data-zh="小红书 · 在 App 内搜索小红书号">Xiaohongshu · RED — Search by ID in the app</span><span class="cc-value">49213235597</span><span class="cc-sub" data-en="堪培拉 Tony 教练 | 澳洲开车指南" data-zh="堪培拉 Tony 教练 | 澳洲开车指南">堪培拉 Tony 教练 | 澳洲开车指南</span></div>
+      <div class="contact-card contact-card-wide"><span class="cc-label" data-en="WeChat · Add by ID" data-zh="微信 · 搜索微信号添加">WeChat · Add by ID</span><span class="cc-value">GoldenDrivingSchool</span><button type="button" class="copy-btn" data-copy="GoldenDrivingSchool" data-en="Copy WeChat ID" data-zh="一键复制微信号" aria-live="polite">Copy WeChat ID</button></div>
     </div>
     <p class="lesson-rates" data-en="Lessons from $99/hr (Mon–Fri) · Sun $128/hr · Public holidays $148/hr. I teach Mon–Fri and Sundays and rest on Saturdays — Saturday lessons ($118/hr on the booking page) are with Anna." data-zh="课程 $99/小时起（周一至周五）· 周日 $128/小时 · 公共假日 $148/小时。我周一至周五及周日授课，周六休息——预约页周六 $118/小时为 Anna 教练的周六课价。">Lessons from $99/hr (Mon–Fri) · Sun $128/hr · Public holidays $148/hr. I teach Mon–Fri and Sundays and rest on Saturdays — Saturday lessons ($118/hr on the booking page) are with Anna.</p>
     <figure class="qr-card" style="margin-left:auto;margin-right:auto">
       <img src="assets/contact-qr.png" alt="Tony Liu contact QR card — scan to save contact, or scan to book at actgds.com.au" width="1100" height="1280" loading="lazy">
       <figcaption data-en="Scan to save my contact card, or scan the smaller code to book on the school website (actgds.com.au)." data-zh="扫码存我的联系人（带头像），或扫小码上官网约课（actgds.com.au）。">Scan to save my contact card, or scan the smaller code to book on the school website (actgds.com.au).</figcaption>
     </figure>
+    <div class="vcf-row"><a class="btn btn-ghost" href="assets/tony-liu.vcf" download="tony-liu.vcf" data-en="Save contact (.vcf)" data-zh="保存联系人（.vcf）">Save contact (.vcf)</a></div>
     <div class="cta-row">
       <a class="btn btn-gold" href="https://actgds.com.au/book?coach=tony&utm_source=kunliu&utm_medium=personal-site&utm_campaign=coach-profile" target="_blank" rel="noopener" data-en="Book a lesson" data-zh="预约课程">Book a lesson</a>
       <a class="btn btn-ghost" href="https://actgds.com.au/about?utm_source=kunliu&utm_medium=personal-site&utm_campaign=coach-profile" target="_blank" rel="noopener" data-en="Meet your instructors first" data-zh="先看看教练介绍">Meet your instructors first</a>
@@ -744,13 +754,25 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
       if (v) els[i].innerHTML = v;
     }
     btn.textContent = (l === 'zh') ? 'EN' : '中文';
+    try{ var u = new URL(window.location.href); u.searchParams.set('lang', l); window.history.replaceState(null, '', u); }catch(e){}
   }
   btn.addEventListener('click', function(){ apply(lang === 'en' ? 'zh' : 'en'); });
   // Auto-detect: Chinese system -> Chinese, otherwise English
   try{
-    var nav = (navigator.language || 'en').toLowerCase();
-    if (nav.indexOf('zh') === 0) apply('zh');
+    var q = new URLSearchParams(window.location.search).get('lang');
+    if (q){ q = q.toLowerCase(); if (q.indexOf('zh') === 0) apply('zh'); else if (q.indexOf('en') === 0) apply('en'); }
+    else { var nav = (navigator.language || 'en').toLowerCase(); if (nav.indexOf('zh') === 0) apply('zh'); }
   }catch(e){}
+
+  // One-click copy (WeChat ID)
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var txt = b.getAttribute('data-copy');
+      function done(){ var old = b.innerHTML; b.innerHTML = (lang === 'zh') ? '已复制 ✓' : 'Copied ✓'; setTimeout(function(){ b.innerHTML = (lang === 'zh') ? b.getAttribute('data-zh') : b.getAttribute('data-en'); }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(); }); } else fallback();
+      function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done(); }
+    });
+  });
 
   // Scroll progress
   var bar = document.getElementById('progress');
@@ -770,7 +792,8 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
   function animateCount(el){
     var target = parseInt(el.getAttribute('data-count'), 10);
     if (isNaN(target) || target > 999) return; // leave years like 2017 static
-    var start = null, dur = 1200;
+    var start = null, dur = 380;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent = target; return; }
     function step(ts){
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
