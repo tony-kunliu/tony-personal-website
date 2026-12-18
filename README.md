@@ -6,7 +6,7 @@ Driving Instructor and founder of ACT Golden Driving School.
 - Bilingual (English / Chinese, auto-detected from the visitor's language)
 - Contact: 0416 575 688 · kunliu.work@gmail.com
 - Xiaohongshu: 49213235597 （堪培拉 Tony 教练 | 澳洲开车指南）
-- Driving school: https://actgds.com
+- Driving school: https://actgds.com.au
 
 ## Files
 

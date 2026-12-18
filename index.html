@@ -314,8 +314,8 @@ h2{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);line-height:1.
 .work{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);transition:border-color .18s,box-shadow .18s}
 .work:hover{border-color:rgba(216,174,85,.55);box-shadow:var(--lift-2)}
 .work-img{height:230px;overflow:hidden;position:relative}
-.work-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.work:hover .work-img img{transform:scale(1.05)}
+.work-img img,.work-img svg{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work:hover .work-img img,.work-img svg{transform:scale(1.05)}
 .work-img .tag{position:absolute;top:14px;left:14px;background:rgba(6,18,31,.85);color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.1em;padding:6px 12px;border-radius:999px;text-transform:uppercase}
 .work-body{padding:24px 26px 28px}
 .work-body h3{margin:0 0 8px;font-size:20px;font-family:var(--font-display)}
@@ -368,6 +368,7 @@ h2{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);line-height:1.
 .chips span{border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700}
 .chips span i{font-style:normal;color:var(--gold-deep);margin-right:7px}
 /* CTA / FOOTER */
+section[id],.cta[id]{scroll-margin-top:84px}
 .cta{margin:72px auto 0;max-width:1180px;padding:0 20px 70px}
 .cta-in{background:radial-gradient(700px 300px at 90% 0%,rgba(216,174,85,.3),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy3));border-radius:16px;color:#fff;padding:clamp(34px,5vw,58px);text-align:center;box-shadow:var(--shadow)}
 .cta-in h2{color:#fff;margin-top:0}
@@ -377,12 +378,13 @@ h2{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);line-height:1.
 .contact-card{display:block;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(216,174,85,.4);border-radius:12px;padding:18px 20px;text-align:center;transition:border-color .18s,background .18s}
 .contact-card:hover{border-color:var(--gold2);background:rgba(216,174,85,.12)}
 .cc-label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--gold2)}
-.cc-value{display:block;margin-top:6px;font-size:clamp(18px,3.4vw,23px);font-weight:800;color:#fff;letter-spacing:.02em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.cc-value{display:block;margin-top:6px;font-size:clamp(15.5px,3.4vw,23px);font-weight:800;color:#fff;letter-spacing:.02em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .contact-card-wide{grid-column:1/-1}
 .cc-sub{display:block;margin-top:5px;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.78)}
 .contact-card-xhs{border-color:rgba(255,90,110,.5)}
 .contact-card-xhs:hover{border-color:#ff8a97;background:rgba(255,36,66,.09)}
 .contact-card-xhs .cc-label{color:#ff9aa3}
+.cta-in .lesson-rates{margin:20px auto 0;padding:14px 16px;border:1px solid rgba(216,174,85,.45);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font-size:15px;line-height:1.6}
 .qr-card{max-width:400px;margin:26px auto 0;text-align:center}
 .qr-card img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid rgba(216,174,85,.45)}
 .qr-card figcaption{margin-top:12px;font-size:.92rem;color:rgba(255,255,255,.78);line-height:1.55}
@@ -405,8 +407,8 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
       <a href="#about" data-en="About" data-zh="关于我">About</a>
       <a href="#profile" data-en="Profile" data-zh="我的背景">Profile</a>
       <a href="#journey" data-en="Journey" data-zh="历程">Journey</a>
-      <a href="#works" data-en="Work" data-zh="作品">Work</a>
       <a href="#embassy" data-en="Embassy Talks" data-zh="大使馆讲座">Embassy Talks</a>
+      <a href="#works" data-en="Work" data-zh="作品">Work</a>
       <a href="#family" data-en="Family & Life" data-zh="家庭与生活">Family &amp; Life</a>
       <a href="#resume" data-en="Résumé" data-zh="简历">Résumé</a>
       <a href="https://ai.kunliu.com.au" target="_blank" rel="noopener" data-en="AI &amp; Security" data-zh="AI 与安全">AI &amp; Security</a>
@@ -440,8 +442,8 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
     </div>
     <div class="portrait-wrap">
       <div class="portrait-frame"><img src="assets/hero-portrait.jpg" alt="Portrait of Tony Liu (Liu Kun 刘坤), ACT accredited driving instructor and founder of ACT Golden Driving School in Canberra, seated in a library café — his favourite photo" fetchpriority="high" /></div>
-      <div class="float-card fc1"><span class="ic">✦</span><span><b data-en="9+ years teaching" data-zh="执教 9 年以上">9+ years teaching</b><span data-en="Canberra, since 2017" data-zh="堪培拉 · 始于 2017">Canberra, since 2017</span></span></div>
-      <div class="float-card fc2"><span class="ic">✎</span><span><b data-en="377-question theory bank" data-zh="377 题理论题库">377-question theory bank</b><span data-en="Developed by me · Free for students" data-zh="自主开发 · 学员免费使用">Developed by me · Free for students</span></span></div>
+      <div class="float-card fc1"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z"/></svg></span><span><b data-en="9+ years teaching" data-zh="执教 9 年以上">9+ years teaching</b><span data-en="Canberra, since 2017" data-zh="堪培拉 · 始于 2017">Canberra, since 2017</span></span></div>
+      <div class="float-card fc2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20Z M14 6l4 4"/></svg></span><span><b data-en="377-question theory bank" data-zh="377 题理论题库">377-question theory bank</b><span data-en="Developed by me · Free for students" data-zh="自主开发 · 学员免费使用">Developed by me · Free for students</span></span></div>
     </div>
   </div>
   <div class="stats">
@@ -565,15 +567,43 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
   <h2 data-en="Resources built for students" data-zh="为学员开发的学习资源">Resources built for students</h2>
   <div class="works">
     <article class="work">
-      <div class="work-img"><img src="assets/work-01.jpg" alt="Tony and Anna in matching navy uniforms beside their training car, Parliament House Canberra behind them" /><span class="tag" data-en="Guides" data-zh="指南">Guides</span></div>
+      <div class="work-img">
+      <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Open driving guide with a mapped route" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="400" height="230" fill="#0a1b2d"/>
+        <circle cx="200" cy="115" r="141" fill="#d8ae55" opacity=".07"/>
+        <path fill="#d8ae55" d="M93 73h214v98H93z"/>
+        <path fill="#fff9ea" d="M100 64q50-15 100 3q50-18 100-3v98q-50-15-100 3q-50-18-100-3Z"/>
+        <path stroke="#0a1b2d" opacity=".25" stroke-width="3" d="M200 68v96M116 80h45m-45 10h26m110 46h30m-42 9h42"/>
+        <path stroke="#0a1b2d" stroke-width="5" stroke-dasharray="6 8" d="M129 132C163 132 138 93 178 106S239 137 263 85"/>
+        <g fill="#d8ae55" stroke="#0a1b2d" stroke-width="3"><circle cx="129" cy="132" r="8"/><circle cx="263" cy="85" r="8"/></g>
+      </svg><span class="tag" data-en="Guides" data-zh="指南">Guides</span></div>
       <div class="work-body"><h3 data-en="ACT & NSW Driving Test Guides" data-zh="ACT 与 NSW 路考指南">ACT &amp; NSW Driving Test Guides</h3><p data-en="Two 12-page guides in Chinese covering test routes, marking criteria and the errors that most often cause failure. The appendix compiles 16 authentic examiner phrases with Chinese translations and video timestamps." data-zh="两册指南，每册 12 页，全中文：涵盖考试路线、评分标准与最常见的失分点；附录收录 16 句考官原声指令，附中文释义与视频时间点。">Two 12-page guides in Chinese covering test routes, marking criteria and the errors that most often cause failure. The appendix compiles 16 authentic examiner phrases with Chinese translations and video timestamps.</p><a href="https://actgds.com.au" target="_blank" rel="noopener" data-en="Get them at actgds.com.au →" data-zh="在 actgds.com.au 获取 →">Get them at actgds.com.au →</a></div>
     </article>
     <article class="work">
-      <div class="work-img"><img src="assets/hero-portrait.jpg" alt="Tony Liu reading and studying — the research behind his theory question bank" /><span class="tag" data-en="Product" data-zh="产品">Product</span></div>
+      <div class="work-img">
+      <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Theory quiz with checked answers" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="400" height="230" fill="#0a1b2d"/>
+        <circle cx="200" cy="115" r="141" fill="#d8ae55" opacity=".07"/>
+        <rect x="129" y="57" width="150" height="124" rx="13" fill="#d8ae55" transform="rotate(7 204 119)"/>
+        <rect x="125" y="51" width="150" height="124" rx="13" fill="#fff9ea"/>
+        <path stroke="#0a1b2d" stroke-width="6" d="M149 73h52m-22 26h70m-70 25h54m-54 25h64"/>
+        <path stroke="#bd8b30" stroke-width="5" d="M147 98l6 6 11-13m-17 32 6 6 11-13"/>
+        <circle cx="155" cy="149" r="7" stroke="#0a1b2d" stroke-width="3"/>
+      </svg><span class="tag" data-en="Product" data-zh="产品">Product</span></div>
       <div class="work-body"><h3 data-en="Theory Practice & HPT Guide" data-zh="理论题库与 HPT 指南">Theory Practice &amp; HPT Guide</h3><p data-en="377 bilingual theory questions with instant feedback, plus an HPT guide that sets out the test format and criteria clearly — so students sit the test prepared." data-zh="377 题中英双语理论练习，即时反馈对错；另附 HPT 指南，清晰说明考试形式与要点，助学员有备而考。">377 bilingual theory questions with instant feedback, plus an HPT guide that sets out the test format and criteria clearly — so students sit the test prepared.</p><a href="https://actgds.com.au" target="_blank" rel="noopener" data-en="Practise at actgds.com.au →" data-zh="在 actgds.com.au 练习 →">Practise at actgds.com.au →</a></div>
     </article>
     <article class="work">
-      <div class="work-img"><img src="assets/work-02.jpg" alt="Illustrated family portrait of Tony, Anna and their two children — Family Makes Life Brighter" /><span class="tag" data-en="System" data-zh="系统">System</span></div>
+      <div class="work-img">
+      <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Instructor dashboard and mobile checklist" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="400" height="230" fill="#0a1b2d"/>
+        <circle cx="200" cy="115" r="141" fill="#d8ae55" opacity=".07"/>
+        <rect x="94" y="60" width="177" height="108" rx="10" fill="#fff9ea"/>
+        <path stroke="#0a1b2d" stroke-width="6" d="M113 78h45m-45 71h106"/>
+        <path stroke="#d8ae55" stroke-width="13" d="M124 133v-13m25 13v-30m25 30v-21m25 21V92"/>
+        <rect x="230" y="77" width="72" height="105" rx="12" fill="#0a1b2d" stroke="#d8ae55" stroke-width="5"/>
+        <path stroke="#fff9ea" stroke-width="4" d="M258 89h16m-6 23h18m-18 20h18m-18 20h18"/>
+        <path stroke="#d8ae55" stroke-width="3" d="M245 111l5 5 9-10m-14 25 5 5 9-10m-14 25 5 5 9-10"/>
+      </svg><span class="tag" data-en="System" data-zh="系统">System</span></div>
       <div class="work-body"><h3 data-en="Instructor Assistant System" data-zh="教练助手系统">Instructor Assistant System</h3><p data-en="A purpose-built teaching system for CBT&A lessons: competency checklists, lesson records, hours and distance tracking, signatures and PDF exports — designed on the road, for the road." data-zh="专为 CBT&A 教学开发的系统：能力清单、课程记录、学时与里程统计、电子签名与 PDF 导出——源于教学一线的真实需求。">A purpose-built teaching system for CBT&amp;A lessons: competency checklists, lesson records, hours and distance tracking, signatures and PDF exports — designed on the road, for the road.</p></div>
     </article>
     <article class="work">
@@ -622,15 +652,15 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
   <h2 data-en="Family and daily life" data-zh="家庭与生活">Family and daily life</h2>
   <p class="lede" data-en="My wife Anna — Qu Yaping (曲亚平), teaching since 2021 — and I work together while raising two young children in Canberra. In 2027 our family joins the Radford College community. Our rhythm is simple: work with care, keep learning, and be home for dinner." data-zh="我与妻子曲亚平（Anna，2021 年起执教）在堪培拉共同工作、养育两个年幼的孩子。2027 年，我们一家将加入 Radford College 社区。生活节奏简单：认真工作，持续学习，回家陪家人用餐。">My wife Anna — Qu Yaping (曲亚平), teaching since 2021 — and I work together while raising two young children in Canberra. In 2027 our family joins the Radford College community. Our rhythm is simple: work with care, keep learning, and be home for dinner.</p>
   <div class="gallery">
-    <figure class="g-item g-big" style="margin:0"><img src="assets/work-01.jpg" alt="Tony and Anna with their training car in front of Parliament House, Canberra" /><figcaption><span data-en="Tony & Anna · Parliament House, Canberra" data-zh="国会大厦前 · 堪培拉">Tony &amp; Anna · Parliament House, Canberra</span><span data-en="Partners in work and in life" data-zh="工作上的伙伴，生活中的伴侣">Partners in work and in life</span></figcaption></figure>
-    <figure class="g-item" style="margin:0"><img src="assets/work-02.jpg" alt="Illustrated portrait of the whole family — Tony, Anna and their two children smiling" /><figcaption><span data-en="The whole family" data-zh="全家福">The whole family</span><span data-en="“Family makes life brighter”" data-zh="“家庭让生活更明亮”">“Family makes life brighter”</span></figcaption></figure>
-    <figure class="g-item" style="margin:0"><img src="assets/gallery-01.jpg" alt="Tony smiling with his young son in front of a Christmas tree with warm lights" /><figcaption><span data-en="Father & son" data-zh="父子时光">Father &amp; son</span><span data-en="Christmas, at home" data-zh="圣诞 · 在家">Christmas, at home</span></figcaption></figure>
-    <figure class="g-item" style="margin:0"><img src="assets/work-03.jpg" alt="Tony and Anna close together in a festive Christmas portrait with bokeh lights" /><figcaption><span data-en="Tony & Anna" data-zh="Tony 与 Anna">Tony &amp; Anna</span><span data-en="Merry Christmas, from us" data-zh="祝大家圣诞快乐">Merry Christmas, from us</span></figcaption></figure>
-    <figure class="g-item" style="margin:0"><img src="assets/hero-portrait.jpg" alt="Tony Liu's favourite portrait, seated among bookshelves" /><figcaption><span data-en="My favourite portrait" data-zh="我最喜欢的一张照片">My favourite portrait</span><span data-en="Books and coffee" data-zh="看书、喝咖啡">Books and coffee</span></figcaption></figure>
-    <figure class="g-item" style="margin:0"><img src="assets/gallery-02.jpg" alt="Tony speaking into a microphone beside Anna at a table in the Embassy of China in Australia, Chinese and Australian flags behind them" /><figcaption><span data-en="At the Chinese Embassy" data-zh="在中国大使馆">At the Chinese Embassy</span><span data-en="Briefing embassy staff, year after year" data-zh="连续两年为馆员讲课">Briefing embassy staff, year after year</span></figcaption></figure>
-    <figure class="g-item" style="margin:0"><img src="assets/gallery-03.jpg" alt="Close view of Tony speaking at the embassy briefing, Anna beside him, flags in the background" /><figcaption><span data-en="Australia vs China, on the road" data-zh="中澳驾驶差异讲解">Australia vs China, on the road</span><span data-en="Rules, habits and right-of-way" data-zh="规则、习惯与路权">Rules, habits and right-of-way</span></figcaption></figure>
+    <figure class="g-item g-big" style="margin:0"><img src="assets/work-01.jpg" alt="Tony and Anna with their training car in front of Parliament House, Canberra" style="object-position:center 20%" /><figcaption><span data-en="Tony & Anna · Parliament House, Canberra" data-zh="国会大厦前 · 堪培拉">Tony &amp; Anna · Parliament House, Canberra</span><span data-en="Partners in work and in life" data-zh="工作上的伙伴，生活中的伴侣">Partners in work and in life</span></figcaption></figure>
+    <figure class="g-item" style="margin:0"><img src="assets/work-02.jpg" alt="Illustrated portrait of the whole family — Tony, Anna and their two children smiling" style="object-position:center 20%" /><figcaption><span data-en="The whole family" data-zh="全家福">The whole family</span><span data-en="“Family makes life brighter”" data-zh="“家庭让生活更明亮”">“Family makes life brighter”</span></figcaption></figure>
+    <figure class="g-item" style="margin:0"><img src="assets/gallery-01.jpg" alt="Tony smiling with his young son in front of a Christmas tree with warm lights" style="object-position:center 20%" /><figcaption><span data-en="Father & son" data-zh="父子时光">Father &amp; son</span><span data-en="Christmas, at home" data-zh="圣诞 · 在家">Christmas, at home</span></figcaption></figure>
+    <figure class="g-item" style="margin:0"><img src="assets/work-03.jpg" alt="Tony and Anna close together in a festive Christmas portrait with bokeh lights" style="object-position:center 20%" /><figcaption><span data-en="Tony & Anna" data-zh="Tony 与 Anna">Tony &amp; Anna</span><span data-en="Merry Christmas, from us" data-zh="祝大家圣诞快乐">Merry Christmas, from us</span></figcaption></figure>
+    <figure class="g-item" style="margin:0"><img src="assets/hero-portrait.jpg" alt="Tony Liu's favourite portrait, seated among bookshelves" style="object-position:center 20%" /><figcaption><span data-en="My favourite portrait" data-zh="我最喜欢的一张照片">My favourite portrait</span><span data-en="Books and coffee" data-zh="看书、喝咖啡">Books and coffee</span></figcaption></figure>
+    <figure class="g-item" style="margin:0"><img src="assets/gallery-02.jpg" alt="Tony speaking into a microphone beside Anna at a table in the Embassy of China in Australia, Chinese and Australian flags behind them" style="object-position:center 20%" /><figcaption><span data-en="At the Chinese Embassy" data-zh="在中国大使馆">At the Chinese Embassy</span><span data-en="Briefing embassy staff, year after year" data-zh="连续两年为馆员讲课">Briefing embassy staff, year after year</span></figcaption></figure>
+    <figure class="g-item" style="margin:0"><img src="assets/gallery-03.jpg" alt="Close view of Tony speaking at the embassy briefing, Anna beside him, flags in the background" style="object-position:center 20%" /><figcaption><span data-en="Australia vs China, on the road" data-zh="中澳驾驶差异讲解">Australia vs China, on the road</span><span data-en="Rules, habits and right-of-way" data-zh="规则、习惯与路权">Rules, habits and right-of-way</span></figcaption></figure>
     <figure class="g-item" style="margin:0"><img src="assets/gallery-04.jpg" alt="Tony and Anna in wedding attire, laughing together on rocks by the sea" style="object-position:center 28%" /><figcaption><span data-en="Our wedding day" data-zh="我们的婚礼">Our wedding day</span><span data-en="By the sea, where it all began" data-zh="海边 · 一切开始的地方">By the sea, where it all began</span></figcaption></figure>
-    <figure class="g-item" style="margin:0"><img src="assets/gallery-05.jpg" alt="Anna in a wedding dress and veil, holding a bouquet with Sydney Harbour behind her" /><figcaption><span data-en="Anna, the bride" data-zh="新娘 Anna">Anna, the bride</span><span data-en="Taken by Sydney Harbour" data-zh="摄于悉尼港">Taken by Sydney Harbour</span></figcaption></figure>
+    <figure class="g-item" style="margin:0"><img src="assets/gallery-05.jpg" alt="Anna in a wedding dress and veil, holding a bouquet with Sydney Harbour behind her" style="object-position:center 20%" /><figcaption><span data-en="Anna, the bride" data-zh="新娘 Anna">Anna, the bride</span><span data-en="Taken by Sydney Harbour" data-zh="摄于悉尼港">Taken by Sydney Harbour</span></figcaption></figure>
     <figure class="g-item" style="margin:0"><img src="assets/gallery-06.jpg" alt="Professional portrait of Anna in her navy instructor uniform, smiling" style="object-position:center 22%" /><figcaption><span data-en="Anna · Instructor portrait" data-zh="Anna · 教练形象照">Anna · Instructor portrait</span><span data-en="Anna at work" data-zh="Anna的教练照">Anna at work</span></figcaption></figure>
     <figure class="g-item" style="margin:0"><img src="assets/gallery-07.jpg" alt="Formal ID-style portrait of Anna in a black suit and white shirt" style="object-position:center 18%" /><figcaption><span data-en="Anna · Formal portrait" data-zh="Anna · 证件照">Anna · Formal portrait</span><span data-en="Qu Yaping (曲亚平)" data-zh="曲亚平">Qu Yaping (曲亚平)</span></figcaption></figure>
   </div>
@@ -680,6 +710,7 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
       <a class="contact-card" href="mailto:kunliu.work@gmail.com"><span class="cc-label" data-en="Email · Tap to write" data-zh="邮箱 · 点击发邮件">Email · Tap to write</span><span class="cc-value">kunliu.work@gmail.com</span></a>
       <div class="contact-card contact-card-wide contact-card-xhs"><span class="cc-label" data-en="Xiaohongshu · RED — Search by ID in the app" data-zh="小红书 · 在 App 内搜索小红书号">Xiaohongshu · RED — Search by ID in the app</span><span class="cc-value">49213235597</span><span class="cc-sub" data-en="堪培拉 Tony 教练 | 澳洲开车指南" data-zh="堪培拉 Tony 教练 | 澳洲开车指南">堪培拉 Tony 教练 | 澳洲开车指南</span></div>
     </div>
+    <p class="lesson-rates" data-en="Lessons from $99/hr (Mon–Fri) · Sun $128/hr · Public holidays $148/hr. I teach Mon–Fri and Sundays and rest on Saturdays — Saturday lessons ($118/hr on the booking page) are with Anna." data-zh="课程 $99/小时起（周一至周五）· 周日 $128/小时 · 公共假日 $148/小时。我周一至周五及周日授课，周六休息——预约页周六 $118/小时为 Anna 教练的周六课价。">Lessons from $99/hr (Mon–Fri) · Sun $128/hr · Public holidays $148/hr. I teach Mon–Fri and Sundays and rest on Saturdays — Saturday lessons ($118/hr on the booking page) are with Anna.</p>
     <figure class="qr-card" style="margin-left:auto;margin-right:auto">
       <img src="assets/contact-qr.png" alt="Tony Liu contact QR card — scan to save contact, or scan to book at actgds.com.au" width="1100" height="1280" loading="lazy">
       <figcaption data-en="Scan to save my contact card, or scan the smaller code to book on the school website (actgds.com.au)." data-zh="扫码存我的联系人（带头像），或扫小码上官网约课（actgds.com.au）。">Scan to save my contact card, or scan the smaller code to book on the school website (actgds.com.au).</figcaption>
@@ -757,6 +788,8 @@ footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
 <script src="https://actgds-ai-core.kunliu-work.workers.dev/widget.js"
         data-site="tony-personal"
         data-title="问问 Tony 的助手"
+        data-title-en="Ask Tony's assistant"
+        data-title-zh="问问 Tony 的助手"
         defer></script>
 </body>
 </html>
