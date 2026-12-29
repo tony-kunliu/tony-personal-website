@@ -403,6 +403,49 @@ html[lang="zh-CN"] .brand span{letter-spacing:.14em}
 .reveal{opacity:1;transform:translateY(18px);transition:transform .8s ease}
 .reveal.in{transform:none}
 @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+#quick-contact {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+}
+#quick-toggle, #quick-panel {
+  background: var(--navy, #0a1b2d);
+  color: var(--gold2, #fcd34d);
+  border: 1px solid var(--gold, #f59e0b);
+  box-shadow: 0 4px 18px rgba(0,0,0,.24);
+  border-radius: 24px;
+}
+#quick-contact button, #quick-panel a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#quick-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  border-radius: 16px;
+}
+#quick-panel :is(button,a) {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  text-decoration: none;
+}
+#quick-panel button[hidden] { display: none; }
+#quick-panel button:not([hidden]) + a { border-top: 1px solid var(--gold, #f59e0b); }
+#quick-contact :is(button,a):hover { color: white; }
+#quick-contact :is(button,a):focus-visible { outline: 3px solid currentColor; outline-offset: -5px; }
 </style>
 </head>
 <body>
@@ -739,6 +782,84 @@ html[lang="zh-CN"] .brand span{letter-spacing:.14em}
 <footer>
   <span data-en="© 2026 Tony Liu (Liu Kun 刘坤) · Canberra, Australia · Founder & Instructor, " data-zh="© 2026 刘坤 Tony Liu · 澳大利亚堪培拉 · 创办人兼教练，">© 2026 Tony Liu (Liu Kun 刘坤) · Canberra, Australia · Founder &amp; Instructor, </span><a href="https://actgds.com.au" target="_blank" rel="noopener">ACT Golden Driving School · 堪培拉金牌驾校</a><span> · </span><a href="https://yapingqu.com.au" target="_blank" rel="noopener" data-en="My wife Anna's site" data-zh="妻子 Anna 的网站">My wife Anna's site</a><span data-en=" · Teaching since 2017 · " data-zh=" · 2017 年执教至今 · "> · Teaching since 2017 · </span><a href="tel:+61416575688">0416 575 688</a><span> · </span><a href="mailto:kunliu.work@gmail.com">kunliu.work@gmail.com</a><span> · </span><a href="https://ai.kunliu.com.au" target="_blank" rel="noopener" data-en="AI Engineer + Cyber Security" data-zh="AI 工程师 + 网络安全">AI Engineer + Cyber Security</a>
 </footer>
+<div id="quick-contact">
+  <button type="button" id="quick-toggle" aria-expanded="false" aria-haspopup="dialog" aria-controls="quick-panel">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 21l1.4-5A9.5 9.5 0 1 1 8 19.8Z"/>
+      <path d="M8 6.8q-2 1.6-.6 4.3 2.3 4.4 7 5.6 2.8.5 3.2-2.3l-3-1.5-1.4 1.5q-2.4-1.1-3.6-3.5l1.2-1.5-1.2-2.7Z"/>
+    </svg>
+    <span data-en="Contact" data-zh="联系我">Contact</span>
+  </button>
+  <div id="quick-panel" role="dialog" aria-labelledby="quick-toggle" hidden>
+    <button type="button" hidden data-zh="AI 聊天 · 问问 Tony 的助手" data-en="AI chat · Ask Tony's assistant">AI chat · Ask Tony's assistant</button>
+    <a href="https://wa.me/61416575688?text=%E4%BD%A0%E5%A5%BD%20Tony%EF%BC%8C%E6%88%91%E4%BB%8E%E4%BD%A0%E7%9A%84%E4%B8%AA%E4%BA%BA%E4%B8%BB%E9%A1%B5%E8%81%94%E7%B3%BB%E4%BD%A0%EF%BC%8C%E6%83%B3%E5%92%A8%E8%AF%A2%E4%B8%80%E4%B8%8B%E3%80%82%0AHello%20Tony%2C%20I%27m%20contacting%20you%20from%20your%20website%20and%20would%20like%20to%20ask%20a%20question." target="_blank" rel="noopener" data-en="Message Tony on WhatsApp" data-zh="用 WhatsApp 联系 Tony">Message Tony on WhatsApp</a>
+  </div>
+</div>
+<script>
+(() => {
+  const contact = document.getElementById('quick-contact');
+  const toggle = document.getElementById('quick-toggle');
+  const panel = document.getElementById('quick-panel');
+  const ai = panel.querySelector('button');
+  const whatsapp = panel.querySelector('a');
+  let widgetButton;
+  let expired = false;
+
+  function captureWidget() {
+    if (widgetButton) return;
+    for (const button of document.querySelectorAll('body > button')) {
+      const fixed = button.style.position === 'fixed' && button.style.zIndex === '9999';
+      if (!fixed || !/助手|assistant/i.test(button.textContent)) continue;
+      button.style.setProperty('display', 'none', 'important');
+      widgetButton = button;
+      const box = widgetButton.nextElementSibling;
+      if (box && box.tagName === 'DIV' && box.style.position === 'fixed' && box.style.zIndex === '9999') {
+        box.style.bottom = 'calc(74px + env(safe-area-inset-bottom, 0px))';
+        box.style.right = 'calc(16px + env(safe-area-inset-right, 0px))';
+        box.style.maxHeight = 'min(70vh, calc(100vh - 90px - env(safe-area-inset-bottom, 0px)))';
+      }
+      ai.hidden = expired;
+      observer.disconnect();
+      clearTimeout(deadline);
+      return;
+    }
+  }
+  const observer = new MutationObserver(captureWidget);
+  observer.observe(document.body, { childList: true });
+  const deadline = setTimeout(() => {
+    captureWidget();
+    // Keep watching to suppress a late launcher even after the WhatsApp-only fallback.
+    if (!widgetButton) expired = true;
+  }, 6000);
+  captureWidget();
+  document.addEventListener('DOMContentLoaded', captureWidget, { once: true });
+
+  ai.addEventListener('click', () => {
+    setOpen(false);
+    toggle.focus();
+    widgetButton.click();
+  });
+  whatsapp.addEventListener('click', () => setOpen(false));
+  function setOpen(open) {
+    contact.style.zIndex = open ? '10000' : '';
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) (ai.hidden ? whatsapp : ai).focus();
+  }
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  function closeOutside(event) {
+    if (!panel.hidden && !contact.contains(event.target)) setOpen(false);
+  }
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+})();
+</script>
 
 <script>
 (function(){
